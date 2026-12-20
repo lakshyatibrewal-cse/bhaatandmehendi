@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riya’s Bhaat &amp; Mehendi · 15 January 2027</title>
+<meta name="theme-color" content="#f78d59">
+<meta name="description" content="Join Riya and the Agrawal family for Mehendi at 10:00 AM and Bhaat at 11:30 AM at Manglam Park Community Hall, Kolkata.">
+<link rel="preload" as="image" href="doors.webp">
+<link rel="stylesheet" href="haveli.css">
+</head><body>
+<main>
+<section id="court" aria-label="The courtyard" inert>
+<div class="palace"><div class="fabric left"></div><div class="fabric right"></div>
+</div><div class="canopies"><i class="parasol sun"></i><i class="parasol leaf"></i>
+</div><div id="petals" aria-hidden="true"></div>
+<div class="depth">
+<button class="gift" data-id="1"><img src="chunri.webp" alt="Red Bandhej chunri, nariyal and a bowl of kumkum on a brass shagun thali"><span>Bhaat</span></button>
+<button class="henna" data-id="0"><i aria-hidden="true"></i><span>Mehendi</span></button>
+</div>
+<footer><span>Tap the thali or cone to view the details</span><div class="actions"><button id="returnDoor">↶ Back to doors</button><button id="music">♫　Play music</button></div><audio id="song" src="instrumental.mp3" loop preload="auto"></audio></footer>
+</section>
+<div class="door west"></div><div class="door east"></div>
+<section id="welcome">
+<div class="kicker">✧　YOU’RE INVITED　✧</div>
+<h1><em>Riya’s</em>Bhaat <b>&amp;</b> Mehendi</h1>
+<div class="date">15 JANUARY 2027</div>
+<button id="enter">Step Into the Courtyard</button>
+</section>
+</main>
+<dialog aria-labelledby="name">
+<button id="close" aria-label="Close invitation">×</button>
+<div class="paper">
+
+<p>You are cordially invited to</p>
+<h2 id="name"><svg class="scriptWord" role="img" aria-label="Bhaat" viewBox="-13 -3 172 57" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 0)" d="M-6 1Q4 -2 4 9V33C12 40 26 34 26 24C26 15 13 16 4 27"/><path transform="translate(32 0)" d="M-6 1Q4 -2 4 10V36M4 29C11 19 23 13 24 22V32Q24 38 29 34"/><path transform="translate(64 0)" d="M24 20C10 13 -4 30 6 35Q15 39 24 24M24 14V31Q24 38 29 34"/><path transform="translate(96 0)" d="M24 20C10 13 -4 30 6 35Q15 39 24 24M24 14V31Q24 38 29 34"/><path transform="translate(128 0)" d="M4 5V29Q4 42 17 32"/><path d="M-3 13H147" stroke-width="2.2"/><path d="M-11 52C-13 31 29 42 44 46S77 52 91 43 M121 41q14 13 30 1t5 6" stroke-width="1.1"/></svg><svg class="scriptWord" role="img" aria-label="Mehendi" viewBox="-13 -3 236 57" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 0)" d="M3 14V36M3 28Q20 9 20 24V35M20 28Q37 9 37 24V32Q37 38 42 34"/><path transform="translate(45 0)" d="M4 28Q28 26 21 19C15 13 -2 25 5 33Q12 41 24 31"/><path transform="translate(73 0)" d="M-6 1Q4 -2 4 10V36M4 29C11 19 23 13 24 22V32Q24 38 29 34"/><path transform="translate(105 0)" d="M4 28Q28 26 21 19C15 13 -2 25 5 33Q12 41 24 31"/><path transform="translate(133 0)" d="M3 14V36M3 28Q24 8 24 23V32Q24 38 29 34"/><path transform="translate(165 0)" d="M15 1Q25 -1 25 10V32Q25 38 30 34M25 20C14 14 -3 25 5 34Q13 41 25 25"/><path transform="translate(197 0)" d="M4 14V31Q4 39 12 33M4 6v1"/><path d="M-3 13H211" stroke-width="2.2"/><path d="M-11 52C-13 31 29 42 44 46S77 52 91 43 M185 41q14 13 30 1t5 6" stroke-width="1.1"/></svg></h2>
+
+<hr>
+<strong>15 January 2027</strong>
+<div id="hour"></div>
+
+<hr>
+<strong>Manglam Park Community Hall</strong>
+<p>14, Ho-Chi-Minh Sarani<br>Near Behala Chowrasta, Kolkata</p>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Manglam+Park+Community+Hall+14+Ho-Chi-Minh+Sarani+Behala+Kolkata" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
+<p class="regards">With love,<br><span id="family">Agrawal Family</span></p>
+<button id="other"></button>
+</div></dialog>
+<script>
+const get=id=>document.getElementById(id)
+const stage=document.querySelector('main'), invitation=document.querySelector('dialog')
+for(let i=0;i<19;i++){
+ const petal=document.createElement('i')
+ petal.style.cssText='left:'+((i*37)%96)+'%;animation-duration:'+(8+i%6)+'s;animation-delay:-'+i*1.39+'s'
+ get('petals').append(petal)
+}
+const options=[...document.querySelectorAll('[data-id]')]
+const song=get('song')
+function playMusic(){song.play().catch(()=>{get('music').textContent='♫　Play music'})}
+song.onplaying=()=>get('music').textContent='Ⅱ　Pause music'
+song.onpause=()=>get('music').textContent='♫　Play music'
+get('music').onclick=()=>song.paused?playMusic():song.pause()
+let firstEntry=true
+get('returnDoor').onclick=()=>{
+ stage.classList.remove('open')
+ get('court').inert=true
+ get('welcome').inert=false
+ get('enter').focus({preventScroll:true,focusVisible:false})
+}
+get('enter').onclick=()=>{
+ stage.classList.add('open')
+ get('court').inert=false
+ get('welcome').inert=true
+ options[0].focus({preventScroll:true,focusVisible:false})
+ if(firstEntry){playMusic();firstEntry=false}
+}
+let current=0
+function show(i){
+ invitation.className=i?"bhaat":"mehendi"
+ current=i
+
+ get('hour').textContent=i?'11:30 AM':'10:00 AM'
+ get('family').textContent=i?'Tibrewal and Agrawal Family':'Agrawal Family'
+ get('other').textContent=i?'View Mehendi':'View Bhaat'
+ if(!invitation.open)invitation.showModal()
+ invitation.scrollTop=0
+ writeHenna(i===0)
+}
+options.forEach(btn=>btn.onclick=()=>show(Number(btn.dataset.id)))
+get('other').onclick=()=>show(1-current)
+get('close').onclick=()=>invitation.close()
+invitation.onclick=e=>{if(e.target===invitation)invitation.close()}
+
+</script><script src="henna.js"></script></body></html>

@@ -1,0 +1,115 @@
+@font-face{font-family:Royal;src:url(serif.woff2)}
+@font-face{font-family:Ink;src:url(script.woff2)}
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden;background:#602110;font:normal 18px Royal,Georgia,serif;text-align:center;color:#fff3cf}
+body:before{content:"";position:fixed;inset:-25px;background:center/cover url(doors.webp);filter:blur(10px) brightness(.42)}
+main{height:100dvh;width:min(100vw,69dvh);position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;perspective:130vh;box-shadow:0 0 60px #070c06}
+button,a{font:inherit;cursor:pointer;color:inherit;background:none;border:none;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #fcb343;outline-offset:3px}
+.door{position:absolute;inset:0 50% 0 0;background:url(doors.webp) left center/200% 100%;transform-origin:left;backface-visibility:hidden;transition:transform 1.55s cubic-bezier(.48,.02,.18,1) .12s}
+.east{inset:0 0 0 50%;background-position:right center;transform-origin:right}
+.open .west{transform:rotateY(-105deg)}.open .east{transform:rotateY(105deg)}
+#welcome{position:absolute;inset:17% 0 0;color:#601526;text-shadow:0 1px 2px #ffce8c;transition:opacity .28s .99s}
+.open #welcome{opacity:0;transition-delay:0s;pointer-events:none}
+.kicker,.date{color:#390d08;font:700 min(4.45cqw,2.45cqh)/1.2 Georgia,serif;letter-spacing:.075em;text-shadow:0 1px 1px #ffdcab;font-variant-numeric:lining-nums}
+.date{font-size:min(4.85cqw,2.65cqh);letter-spacing:.055em}
+#welcome .kicker{margin-top:-.5cqh}
+h1{font:normal 9.6cqw/1.12 Royal;margin:3.5cqw 0 4cqw;letter-spacing:-.045em}
+h1 em{display:block;font:normal 19cqw/1.14 Ink;color:#6a0e28}
+b{font-weight:400;color:#812212;font-size:.78em}
+#enter,#other,.gift span,.henna span{background:#7c143c;color:#fff0bf;border:3px double #efc87f;border-radius:80px;box-shadow:0 3px 9px #34031c63}
+#enter{position:absolute;top:34%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2.7cqw 5cqw;font-size:4.7cqw}
+
+#court,.fabric{position:absolute;inset:0;background:url(court.webp) center/100% 100%}
+#court{transform:scale(.94);transition:transform 1.8s ease}
+.open #court{transform:scale(1)}
+.fabric{clip-path:polygon(10% 22%,16% 21%,12% 41%,4% 48%,8% 62%,0 64%,0 45%,9% 38%);transform-origin:12% 22%;animation:silk 5s ease-in-out infinite alternate}
+.fabric.right{clip-path:polygon(84% 21%,90% 22%,91% 38%,100% 45%,100% 64%,92% 62%,96% 48%,88% 41%);transform-origin:88% 22%;animation-delay:-3s}
+@keyframes silk{to{transform:skewX(.7deg)}}
+.parasol,.gift i,.henna i{display:block;background:url(art.webp) 0 0/200% 200%;aspect-ratio:1;filter:drop-shadow(0 5px 4px #51161c50)}
+.parasol{position:absolute;top:10%;left:3%;width:29%;transform-origin:50% -65%;animation:sway 4s ease-in-out alternate infinite}
+.parasol:before{content:"";position:absolute;bottom:96%;left:50%;height:110%;width:2px;background:#996121}
+.leaf{left:auto;right:3%;top:14%;background-position:100% 0;animation-delay:-3s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.gift,.henna{position:absolute;width:39%;left:3%;bottom:17%;font-size:5.4cqw}
+.henna{left:auto;right:4%;width:34%;bottom:21%}
+.gift i{background-position:0 100%}.henna i{background-position:100% 100%}
+.gift span,.henna span{display:inline-block;padding:1.2cqw 5cqw;position:relative;margin-top:-2cqw;background:#80163c}
+.henna span{background:#123e2e}
+
+footer{position:absolute;bottom:5%;width:100%;font-size:4.45cqw;color:#51192b}
+#music{color:#25422d;min-height:42px;font-size:4cqw;text-decoration:underline;text-underline-offset:4px}
+#petals i{position:absolute;top:-4%;width:2.1%;aspect-ratio:.65;border-radius:80% 15% 60%;background:#cf2757;animation:fall linear infinite}
+#petals i:nth-child(odd){background:#fca01b}
+@keyframes fall{to{transform:translate(7cqw,115dvh) rotate(600deg)}}
+main:not(.open) #court *{animation-play-state:paused}
+dialog{width:min(92vw,440px);max-height:93dvh;padding:6px;border:3px double #ac742c;background:#f9e4bd;color:#542338;border-radius:44% 44% 12px 12px / 13% 13% 12px 12px;font-size:clamp(15px,2.25dvh,19px);scrollbar-width:thin}
+dialog[open]{animation:rise .5s ease-out}
+@keyframes rise{from{transform:translateY(4%) scale(.93);opacity:0}}
+dialog::backdrop{background:#191208aa;backdrop-filter:blur(4px)}
+.paper{border:1px solid #ae7b38;border-radius:inherit;padding:1.15em .6em;background:#fff2d8 url(court.webp) center/cover no-repeat;box-shadow:inset 0 0 0 800px #fff2d8ed}
+
+h2{font:normal min(2.42em,10.5vw)/1.24 Ink;color:#871340;margin:.18em auto}
+p{margin:.3em auto;line-height:1.15}
+strong,#hour{font-size:1.17em;color:#194332}
+hr{width:55%;border:none;border-bottom:1px solid #cba468;margin:.7em auto}
+#close{position:absolute;right:7%;top:6%;width:42px;height:42px;font:26px Georgia}
+a{text-decoration:underline;text-underline-offset:3px}
+.regards{margin:1em 0;font-style:italic}
+#other{padding:.56em 1em}
+@media(max-height:660px){dialog{font-size:14px}.paper{padding:.5em}h2{font-size:2.4em}hr{margin:.45em auto}}
+@media(prefers-reduced-motion:reduce){.parasol,#petals i,.fabric{animation:none}}
+
+#enter{background:#711d10;border-color:#ffd48b}
+main{container-type:size}
+#welcome h1{font-size:min(9.6cqw,5.7cqh);margin:min(3cqw,1.5cqh) 0}
+#welcome em{font-size:min(19cqw,10cqh)}
+#enter{font-size:min(4.7cqw,2.7cqh);padding:min(2.7cqw,1.5cqh) 5cqw}
+.mehendi{--paper:#e1edcbee;--ink:#193b2a;--accent:#155440;--trim:#788b42;background:#acbf79}
+.bhaat{--paper:#ffe0a7ed;--ink:#642515;--accent:#97173d;--trim:#bc652c;background:#e69c4b}
+dialog{color:var(--ink)}
+.paper{border-color:var(--trim);box-shadow:inset 0 0 0 800px var(--paper)}
+.paper hr{border-color:var(--trim)}
+.paper :is(h2,strong,#hour,.flower){color:var(--accent)}
+.paper #other{background:var(--accent)}
+
+
+@media(min-aspect-ratio:3/5){#enter{top:33%}footer{bottom:4.5%}}
+
+
+.scriptWord{height:1em;width:auto;vertical-align:middle;overflow:visible}
+
+
+#name{line-height:1;margin:.24em 0}
+#name .scriptWord{height:min(1.25em,14vw);max-width:85%}
+.bhaat #name svg:last-child,.mehendi #name svg:first-child{display:none}
+.mehendi #name svg{color:#573418;filter:drop-shadow(0 1px 0 #e8c875)}
+
+
+.mehendi #name{margin-top:.5em}
+
+.palace,.canopies{position:absolute;inset:0;pointer-events:none}
+#court{transform:none}
+.gift img{display:block;width:100%;margin-bottom:2cqw;filter:drop-shadow(0 4px 4px #51161c55)}
+.gift{bottom:18%}
+.gift span,.henna span{min-height:42px;align-content:center}
+.open .door{pointer-events:none}
+
+.paper{padding-top:3.6em}
+.mehendi #other{background:#80163c}.bhaat #other{background:#123e2e}
+
+.actions{display:flex;align-items:center;justify-content:center;gap:5cqw}
+#returnDoor{min-height:42px;font-size:4cqw;text-decoration:underline;text-underline-offset:4px}
+#court{transition:visibility 0s 1.7s}
+.open #court{transition-delay:0s}
+.gift{left:1.75%;top:65%;bottom:auto;width:33.5%;height:19%;display:flex;justify-content:center;align-items:flex-end}
+.gift img{position:absolute;bottom:29%;width:100%;height:min(20.5cqw,11.7cqh);margin:0;filter:brightness(1) saturate(.96) drop-shadow(1px 2px 1px #57250877)}
+.gift:before{content:"";position:absolute;bottom:30%;width:99%;height:32%;background:radial-gradient(ellipse,#321305ee 0%,#461c0ac4 44%,transparent 72%);transform:rotate(-2deg)}
+.gift span,.henna span{min-height:0;padding:1cqw 4.6cqw;font-size:min(5.4cqw,3.15cqh);line-height:1.1}
+.henna{right:11%;top:58%;bottom:auto;width:28%;height:21%;display:flex;justify-content:center;align-items:flex-end}
+.henna i{position:absolute;width:100%;height:min(20cqw,11.5cqh);bottom:29%;filter:brightness(.94) saturate(.85) drop-shadow(1px 2px 1px #57250877)}
+.henna:before{content:"";position:absolute;bottom:33%;width:101%;height:26%;background:radial-gradient(ellipse,#331204db,#53210891 46%,transparent 71%)}
+.gift:after,.henna:after{content:"";pointer-events:none;position:absolute;bottom:29%;width:100%;height:min(20.5cqw,11.7cqh);background:radial-gradient(ellipse at 28% 80%,#fffad6ab,transparent 15%),linear-gradient(115deg,transparent 12%,#fff6c74d 22%,transparent 35% 61%,#fff8d638 71%,transparent 79%);mask:url(chunri.webp) center/100% 100% no-repeat;mix-blend-mode:screen}
+.henna:after{opacity:.58;height:min(20cqw,11.5cqh);mask-image:url(art.webp);mask-position:right bottom;mask-size:200% 200%}
+
+.gift span,.henna span{flex:none;width:29cqw;padding-inline:0}
