@@ -113,3 +113,7 @@ dialog{color:var(--ink)}
 .henna:after{opacity:.58;height:min(20cqw,11.5cqh);mask-image:url(art.webp);mask-position:right bottom;mask-size:200% 200%}
 
 .gift span,.henna span{flex:none;width:29cqw;padding-inline:0}
+.gift span,.henna span{position:absolute;margin:0}
+.gift span{left:4.75cqw;top:17cqh}
+.henna span{right:-4.5cqw;top:14.5cqh}
+@media(min-aspect-ratio:1/2){footer>span{position:absolute;right:1%;width:40%;bottom:100%;font-size:3.75cqw;line-height:1.1}}
