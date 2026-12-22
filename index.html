@@ -36,6 +36,7 @@
 <hr>
 <strong>15 January 2027</strong>
 <div id="hour"></div>
+<div id="lunch" hidden>Followed by lunch</div>
 
 <hr>
 <strong>Manglam Park Community Hall</strong>
@@ -78,6 +79,7 @@ function show(i){
  current=i
 
  get('hour').textContent=i?'11:30 AM':'10:00 AM'
+ get('lunch').hidden=!i
  get('family').textContent=i?'Tibrewal and Agrawal Family':'Agrawal Family'
  get('other').textContent=i?'View Mehendi':'View Bhaat'
  if(!invitation.open)invitation.showModal()
